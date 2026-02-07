@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>COMOLINK</title>
+
+  <!-- خلي CSS ديالك هنا -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+  <script src="script.js"></script>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="brand">🦁 COMOLINK</div>
+  </header>
+
+  <!-- AUTH (LOGIN / REGISTER) -->
+  <div id="auth" class="modal hidden">
+    <div class="authBox">
+      <h2>COMOLINK</h2>
+      <input type="email" id="email" placeholder="Email">
+      <input type="password" id="password" placeholder="Password">
+      <button onclick="login()">دخول</button>
+      <button onclick="register()">تسجيل</button>
+      <button onclick="closeAuth()">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- UPLOAD -->
+  <div id="uploadModal" class="modal hidden">
+    <div class="uploadBox">
+      <input type="file" id="fileInput" accept="image/*,video/*">
+      <button onclick="uploadFile()">رفع</button>
+      <button onclick="closeUpload()">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- FEED -->
+  <main class="reels" id="feed">
+
+    <div class="reel">
+
+      <!-- MEDIA -->
+      <video class="reelMedia" autoplay muted loop>
+        <source src="https://cdn.pixabay.com/video/2020/08/10/46576-447987626_large.mp4">
+      </video>
+
+      <!-- ACTIONS -->
+      <div class="actions">
+        <button class="btn like" onclick="like()">❤️</button>
+        <button class="btn comment">💬</button>
+        <button class="btn share" onclick="share()">🔁</button>
+        <button class="btn upload" onclick="openUpload()">＋</button>
+      </div>
+
+      <!-- PROFILE / LOGO -->
+      <div class="profile" onclick="openAuth()">🦁</div>
+
+    </div>
+
+  </main>
+
+  <!-- FIREBASE -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>

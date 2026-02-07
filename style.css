@@ -1,0 +1,232 @@
+/* =========================
+   RESET + BASE
+========================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', Arial, sans-serif;
+}
+
+body{
+  background:#000;
+  color:#fff;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:12px;
+  text-align:center;
+  z-index:20;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.7),
+    transparent
+  );
+}
+
+.brand{
+  font-weight:700;
+  letter-spacing:2px;
+  color:#FFD700;
+  font-size:18px;
+}
+
+/* =========================
+   FEED / REELS
+========================= */
+.reels{
+  height:100vh;
+  overflow-y:scroll;
+  scroll-snap-type:y mandatory;
+}
+
+.reels::-webkit-scrollbar{
+  display:none;
+}
+
+.reel{
+  position:relative;
+  height:100vh;
+  scroll-snap-align:start;
+}
+
+/* =========================
+   MEDIA
+========================= */
+.reelMedia{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+.actions{
+  position:absolute;
+  right:14px;
+  bottom:140px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  z-index:10;
+}
+
+.btn{
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(0,0,0,0.45);
+  backdrop-filter:blur(10px);
+  color:#fff;
+  font-size:22px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:0.25s;
+}
+
+.btn:hover{
+  transform:scale(1.15);
+}
+
+.like.active{
+  color:#ff2d55;
+  animation:likePop 0.3s;
+}
+
+@keyframes likePop{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.5);}
+  100%{transform:scale(1);}
+}
+
+/* =========================
+   PROFILE / LOGO
+========================= */
+.profile{
+  position:absolute;
+  bottom:30px;
+  right:14px;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  background:rgba(255,215,0,0.15);
+  border:1px solid rgba(255,215,0,0.6);
+  backdrop-filter:blur(10px);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.profile:hover{
+  transform:rotate(8deg) scale(1.1);
+}
+
+/* =========================
+   MODALS (AUTH / UPLOAD)
+========================= */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.8);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:50;
+}
+
+.hidden{
+  display:none;
+}
+
+/* =========================
+   AUTH BOX (BOTTOM SHEET)
+========================= */
+.authBox,
+.uploadBox{
+  width:100%;
+  max-width:420px;
+  background:#0e0e0e;
+  padding:22px;
+  border-radius:22px 22px 0 0;
+  animation:slideUp 0.4s ease;
+}
+
+@keyframes slideUp{
+  from{transform:translateY(100%);}
+  to{transform:translateY(0);}
+}
+
+.authBox h2{
+  text-align:center;
+  margin-bottom:14px;
+  color:#FFD700;
+  letter-spacing:1px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+input{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border-radius:12px;
+  border:none;
+  background:#1a1a1a;
+  color:#fff;
+  outline:none;
+}
+
+input::placeholder{
+  color:#aaa;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.authBox button,
+.uploadBox button{
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  border-radius:14px;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+  background:linear-gradient(135deg,#FFD700,#ffae00);
+  color:#000;
+  transition:0.3s;
+}
+
+.authBox button:hover,
+.uploadBox button:hover{
+  transform:scale(1.05);
+}
+
+/* =========================
+   DESKTOP ADJUST
+========================= */
+@media(min-width:768px){
+  .actions{
+    right:30px;
+  }
+
+  .profile{
+    right:30px;
+  }
+}
